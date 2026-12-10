@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>周末 edge 从几点开始：美股代币 E 逐小时（2026-12-10）</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f7f7f5; --surface-1: #ffffff; --border: #e2e2de;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececea; --axis: #b9b9b5;
+  --series-1: #257de0; --series-2: #f47230;
+  --band: rgba(37,125,224,0.07); --band-2: rgba(244,114,48,0.08); --fee: #8a8a86;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #262626; --axis: #4a4a4a;
+    --series-1: #338ced; --series-2: #e76624;
+    --band: rgba(51,140,237,0.10); --band-2: rgba(231,102,36,0.10); --fee: #8a8a86;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; min-height: 100vh; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 24px; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 36px 0 8px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin-bottom: 20px; }
+.hero { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 18px 0; }
+.hero .big { font-size: 26px; font-weight: 650; }
+.hero p { margin: 6px 0 0; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 10px; margin: 12px 0; position: relative; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 0 0 6px 4px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.legend i.box { height: 10px; width: 14px; border-radius: 2px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+svg .lbl { fill: var(--text-primary); font-size: 11.5px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 12px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; z-index: 5; }
+.tip b { font-weight: 600; }
+.tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 500; }
+td.hi { font-weight: 650; }
+.note { color: var(--text-secondary); font-size: 13px; }
+ul { padding-left: 20px; }
+li { margin: 4px 0; }
+code { font-size: 12.5px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin: 6px 0; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<h1>周末 edge 从几点开始：美股盘后一收盘就开始</h1>
+<div class="sub">bgremake 多账号机 14 台 · 指标 E = 成交后 5 秒 markout（bp，按成交额加权）· 时间全部为北京时间 · 2026-12-10</div>
+
+<div class="hero">
+  <div class="big">周六 09:00（北京）= 纽约周五 20:00，美股盘后交易收盘</div>
+  <p>美股代币的 E 在这一刻的 15 分钟内从 ≈0 跳到 ≈3.5 bp（12-04 那一周：08:45 那格 −1.95，09:00 那格 +3.72）。之后整个周末维持 2.9–3.9 bp，到<b>周一 09:00（纽约周日 20:00，美股夜盘开盘）</b>掉回去。</p>
+  <p>感恩节后半天市（11-27，盘后 17:00 ET 收）跳升提前到<b>周六 06:00</b>，正好早 3 小时 —— 跟的是美股盘后收盘，不是钟点，也不是 CME（当天 13:15 ET 就收了）。</p>
+  <p class="note">美国夏令时（2027-03-14 起）两个时点都提前到 08:00。返佣 70% 后的费约 0.84 bp，周五和周六 09:00 前的 E 都不够覆盖。</p>
+</div>
+
+<h2>美股代币逐小时 E：周五 00:00 → 周一 12:00</h2>
+<div class="legend">
+  <span><i style="background:var(--series-1)"></i>12-04 那一周（正常周五）</span>
+  <span><i style="background:var(--series-2)"></i>11-27 那一周（感恩节后半天市）</span>
+  <span><i class="box" style="background:var(--band);outline:1px solid var(--border)"></i>美国没有任何股票交易时段（12-04 周）</span>
+  <span><i style="background:var(--fee);height:0;border-top:2px dashed var(--fee)"></i>费 ≈ 0.84 bp</span>
+</div>
+<div class="card" id="c1"><svg id="s1"></svg><div class="tip" id="t1"></div></div>
+<div class="note">浅色带是 ±1 标准误（按 10 分钟分簇）。11-27 周五 15:40 之前还没上网页压单，那段 E 偏高不可比。</div>
+
+<h2>转折点放大：周六 03:00 → 11:00，每 15 分钟</h2>
+<div class="legend">
+  <span><i style="background:var(--series-1)"></i>12-04 那一周 → 09:00 跳升</span>
+  <span><i style="background:var(--series-2)"></i>11-27 那一周 → 06:00 跳升</span>
+</div>
+<div class="card" id="c2"><svg id="s2"></svg><div class="tip" id="t2"></div></div>
+
+<h2>按美股时段汇总（E bp ± 标准误）</h2>
+<div class="card" style="padding:8px 12px"><table id="tb"></table></div>
+<div class="note">亚洲股票代币（港 / 韩 / 日 / A 股）在美股时段也有 edge，不随美股时段变化；数字币全周都在 0–1 bp。所以这个效应是美股代币特有的。</div>
+
+<h2>怎么读、为什么</h2>
+<ul>
+  <li>美股代币只有在<b>美国所有股票交易时段都关闭</b>时才赚：周六 09:00 → 周一 09:00（北京，美东标准时间）。周一 09:00 的回落见 12-07 的分析：11-30 周一 08 点 2.48 → 09 点 −0.33；12-07 周一 2.35 → 0.43。</li>
+  <li>推断（未验证）：只要美国有地方在交易（常规、盘前、盘后、夜盘 ATS），价格就由那边定，看股票行情的更快玩家比只看币安信号的我们先到；全部收盘后，这个锚消失。</li>
+  <li>看巡检盈亏时要同类比较：周六、周日之间比；工作日之间比。周五晚上到周六早上 09:00 之前，仍然是工作日的状态。</li>
+</ul>
+
+<details><summary>数据与方法</summary>
+<ul class="note">
+  <li>数据：14 台多账号机（bgremake-52 … 65）日志中的逐笔成交和 <code>bgf markout</code>，11-21 → 12-07；FLATTEN 平仓单不计。币的归类用 Bitget instruments 的 <code>isRwa</code> + <code>marketRegion</code>。</li>
+  <li>E 按成交额加权；标准误按 10 分钟分簇；每小时成交额不足 2 万美元的格子不画。</li>
+  <li>完整而干净的样本只有 12-04 一个周五；11-27 是感恩节后半天市，且周五 15:40 之前还没上压单；11-20 只有周六 08 点以后的数据（同样在 09:00 跳升：08:45 1.21 → 09:00 3.85）。</li>
+  <li>脚本：<code>datainfra/research/bgremake/friday_e.py</code>、<code>friday_page_data.py</code>（go-bitget 仓库）。</li>
+</ul></details>
+</main>
+
+<script>
+const D = {"hourly": {"11-27": [{"e": 1.744, "se": 0.147, "share": 0.0132}, {"e": 2.758, "se": 0.378, "share": 0.0076}, {"e": 2.186, "se": 0.768, "share": 0.0068}, {"e": 1.148, "se": 0.494, "share": 0.0031}, {"e": 1.321, "se": 0.418, "share": 0.0049}, {"e": 4.407, "se": 1.312, "share": 0.0069}, {"e": 3.17, "se": 0.464, "share": 0.0111}, {"e": 1.732, "se": 0.139, "share": 0.0251}, {"e": 2.998, "se": 0.383, "share": 0.0306}, {"e": 2.247, "se": 0.444, "share": 0.0268}, {"e": 1.306, "se": 0.549, "share": 0.0288}, {"e": 0.99, "se": 0.794, "share": 0.0189}, {"e": 1.766, "se": 0.252, "share": 0.009}, {"e": 1.282, "se": 0.247, "share": 0.0198}, {"e": 1.742, "se": 0.461, "share": 0.0157}, {"e": 1.54, "se": 0.73, "share": 0.017}, {"e": -0.419, "se": 0.274, "share": 0.0143}, {"e": 0.022, "se": 0.336, "share": 0.0299}, {"e": -0.62, "se": 0.814, "share": 0.0167}, {"e": 0.596, "se": 0.481, "share": 0.0224}, {"e": -0.357, "se": 0.402, "share": 0.0233}, {"e": 0.339, "se": 0.586, "share": 0.0123}, {"e": 0.228, "se": 0.665, "share": 0.0582}, {"e": -0.406, "se": 0.226, "share": 0.0349}, {"e": 0.627, "se": 0.624, "share": 0.0114}, {"e": 0.668, "se": 0.117, "share": 0.0118}, {"e": 0.121, "se": 0.256, "share": 0.0121}, {"e": 0.523, "se": 0.585, "share": 0.0023}, {"e": 0.444, "se": 0.239, "share": 0.0019}, {"e": 0.648, "se": 0.233, "share": 0.0009}, {"e": 2.615, "se": 0.31, "share": 0.0096}, {"e": 3.951, "se": 0.506, "share": 0.003}, {"e": 2.734, "se": 0.385, "share": 0.0019}, {"e": 3.495, "se": 0.462, "share": 0.0055}, {"e": 3.363, "se": 0.866, "share": 0.0055}, {"e": 1.551, "se": 0.631, "share": 0.0051}, {"e": 2.095, "se": 0.873, "share": 0.005}, {"e": 2.804, "se": 0.965, "share": 0.0095}, {"e": 2.939, "se": 0.956, "share": 0.0042}, {"e": 3.719, "se": 0.367, "share": 0.0085}, {"e": 4.963, "se": 0.744, "share": 0.0066}, {"e": 3.691, "se": 1.73, "share": 0.0026}, {"e": 4.861, "se": 0.658, "share": 0.0041}, {"e": 4.17, "se": 0.675, "share": 0.0021}, {"e": 4.014, "se": 0.475, "share": 0.0027}, {"e": 2.953, "se": 1.052, "share": 0.0057}, {"e": 5.731, "se": 0.792, "share": 0.0053}, {"e": 1.913, "se": 0.869, "share": 0.0037}, {"e": 2.781, "se": 1.048, "share": 0.0043}, {"e": 4.046, "se": 0.369, "share": 0.0024}, {"e": 3.236, "se": 0.783, "share": 0.0023}, {"e": 3.378, "se": 0.41, "share": 0.0014}, {"e": 2.859, "se": 0.396, "share": 0.0026}, {"e": 3.227, "se": 0.264, "share": 0.002}, {"e": 5.219, "se": 1.444, "share": 0.0016}, {"e": 2.786, "se": 0.729, "share": 0.0017}, {"e": 2.424, "se": 0.584, "share": 0.0026}, {"e": 0.82, "se": 0.876, "share": 0.0023}, {"e": 3.218, "se": 0.725, "share": 0.0089}, {"e": 0.133, "se": 1.171, "share": 0.0053}, {"e": 3.337, "se": 0.814, "share": 0.003}, {"e": 2.753, "se": 0.559, "share": 0.0053}, {"e": 2.048, "se": 0.615, "share": 0.0043}, {"e": 4.778, "se": 0.729, "share": 0.0039}, {"e": 2.238, "se": 0.243, "share": 0.0209}, {"e": 4.126, "se": 0.601, "share": 0.0077}, {"e": 3.819, "se": 0.576, "share": 0.0108}, {"e": 1.696, "se": 0.884, "share": 0.0146}, {"e": 4.044, "se": 0.178, "share": 0.0187}, {"e": 2.651, "se": 0.761, "share": 0.0356}, {"e": 3.46, "se": 0.28, "share": 0.0141}, {"e": 3.158, "se": 0.317, "share": 0.0088}, {"e": 2.849, "se": 1.181, "share": 0.0086}, {"e": 1.866, "se": 0.734, "share": 0.0062}, {"e": 1.968, "se": 0.603, "share": 0.0123}, {"e": 4.627, "se": 0.701, "share": 0.0073}, {"e": 3.486, "se": 0.725, "share": 0.0066}, {"e": 3.235, "se": 0.318, "share": 0.0173}, {"e": 4.388, "se": 1.701, "share": 0.0143}, {"e": 4.724, "se": 0.766, "share": 0.037}, {"e": 2.476, "se": 0.518, "share": 0.0365}, {"e": -0.329, "se": 0.832, "share": 0.0483}, {"e": 0.318, "se": 0.189, "share": 0.021}, {"e": 0.69, "se": 0.343, "share": 0.0112}], "12-04": [{"e": 0.993, "se": 0.295, "share": 0.0201}, {"e": -0.399, "se": 0.292, "share": 0.0085}, {"e": -0.146, "se": 0.422, "share": 0.007}, {"e": 0.26, "se": 0.522, "share": 0.0035}, {"e": -0.478, "se": 0.626, "share": 0.0091}, {"e": -0.122, "se": 1.003, "share": 0.0102}, {"e": 0.184, "se": 0.301, "share": 0.0036}, {"e": 0.752, "se": 0.15, "share": 0.0056}, {"e": -0.023, "se": 0.394, "share": 0.0052}, {"e": 0.722, "se": 0.212, "share": 0.0086}, {"e": -0.038, "se": 0.35, "share": 0.0156}, {"e": 0.521, "se": 0.42, "share": 0.0138}, {"e": 0.663, "se": 0.597, "share": 0.007}, {"e": -0.178, "se": 0.781, "share": 0.0075}, {"e": 0.65, "se": 0.343, "share": 0.0093}, {"e": 0.363, "se": 0.413, "share": 0.009}, {"e": 0.54, "se": 0.284, "share": 0.0063}, {"e": -0.536, "se": 0.283, "share": 0.0091}, {"e": -0.574, "se": 0.288, "share": 0.0058}, {"e": 1.259, "se": 0.36, "share": 0.0043}, {"e": 0.651, "se": 0.416, "share": 0.0091}, {"e": -1.159, "se": 0.829, "share": 0.0237}, {"e": -0.705, "se": 0.292, "share": 0.0491}, {"e": 0.223, "se": 0.22, "share": 0.026}, {"e": 0.906, "se": 0.536, "share": 0.009}, {"e": 1.175, "se": 0.28, "share": 0.0034}, {"e": 0.179, "se": 0.272, "share": 0.0075}, {"e": 1.051, "se": 0.302, "share": 0.0035}, {"e": 0.32, "se": 0.46, "share": 0.0138}, {"e": -0.475, "se": 0.549, "share": 0.0075}, {"e": 0.431, "se": 0.566, "share": 0.0123}, {"e": 0.64, "se": 0.838, "share": 0.0279}, {"e": -0.724, "se": 0.551, "share": 0.0052}, {"e": 3.493, "se": 0.402, "share": 0.0201}, {"e": 3.554, "se": 0.357, "share": 0.0164}, {"e": 2.586, "se": 0.35, "share": 0.0082}, {"e": 4.231, "se": 0.708, "share": 0.0054}, {"e": 4.239, "se": 0.703, "share": 0.0043}, {"e": 4.631, "se": 0.521, "share": 0.0037}, {"e": 2.594, "se": 0.613, "share": 0.0025}, {"e": 4.168, "se": 1.286, "share": 0.0028}, {"e": 4.544, "se": 0.519, "share": 0.0046}, {"e": 3.408, "se": 0.368, "share": 0.0225}, {"e": 2.69, "se": 0.504, "share": 0.0104}, {"e": 3.428, "se": 0.575, "share": 0.0229}, {"e": 3.602, "se": 0.298, "share": 0.0213}, {"e": 3.615, "se": 0.779, "share": 0.008}, {"e": 4.476, "se": 0.375, "share": 0.0082}, {"e": 4.038, "se": 0.62, "share": 0.0097}, {"e": 2.693, "se": 0.997, "share": 0.0112}, {"e": 3.264, "se": 0.516, "share": 0.0061}, {"e": 5.006, "se": 0.906, "share": 0.0056}, {"e": 5.784, "se": 1.121, "share": 0.0022}, {"e": 3.704, "se": 0.696, "share": 0.0033}, {"e": 4.003, "se": 0.391, "share": 0.0038}, {"e": 4.885, "se": 0.714, "share": 0.0033}, {"e": 3.811, "se": 0.708, "share": 0.0015}, {"e": 4.794, "se": 0.748, "share": 0.0031}, {"e": 4.115, "se": 0.664, "share": 0.0077}, {"e": 3.486, "se": 0.264, "share": 0.0091}, {"e": 4.621, "se": 0.39, "share": 0.007}, {"e": 3.616, "se": 0.73, "share": 0.004}, {"e": 3.356, "se": 0.507, "share": 0.0041}, {"e": 3.703, "se": 0.483, "share": 0.0054}, {"e": 6.682, "se": 0.924, "share": 0.0056}, {"e": 5.034, "se": 0.484, "share": 0.0058}, {"e": 4.775, "se": 1.18, "share": 0.0109}, {"e": 4.26, "se": 0.409, "share": 0.0079}, {"e": 3.279, "se": 0.394, "share": 0.0193}, {"e": 2.415, "se": 0.871, "share": 0.0138}, {"e": 4.043, "se": 0.853, "share": 0.0436}, {"e": 3.543, "se": 0.324, "share": 0.0277}, {"e": 3.494, "se": 0.319, "share": 0.0146}, {"e": 1.99, "se": 0.39, "share": 0.0055}, {"e": 3.998, "se": 0.521, "share": 0.0129}, {"e": 3.993, "se": 0.689, "share": 0.0105}, {"e": 3.537, "se": 0.496, "share": 0.0159}, {"e": 1.983, "se": 0.612, "share": 0.0075}, {"e": 1.997, "se": 0.19, "share": 0.0061}, {"e": 2.671, "se": 0.854, "share": 0.0401}, {"e": 2.35, "se": 0.388, "share": 0.0441}, {"e": 0.429, "se": 0.287, "share": 0.0624}, {"e": 0.279, "se": 0.27, "share": 0.0179}, {"e": 0.184, "se": 0.211, "share": 0.0125}]}, "q15": {"11-27": [{"e": 1.991, "se": 2.559}, {"e": 0.165, "se": 0.166}, {"e": 0.836, "se": 1.031}, {"e": -0.947, "se": 0.312}, {"e": 1.105, "se": 0.079}, {"e": 0.439, "se": 0.527}, {"e": 0.393, "se": 0.111}, {"e": -0.217, "se": 0.327}, {"e": 0.076, "se": 0.674}, {"e": 1.769, "se": 1.187}, {"e": 0.321, "se": 0.243}, {"e": -0.008, "se": 0.792}, {"e": 3.235, "se": 0.575}, {"e": 1.719, "se": 0.129}, {"e": 1.796, "se": 0.092}, {"e": 1.404, "se": 0.163}, {"e": 4.977, "se": 0.458}, {"e": 4.097, "se": 0.917}, {"e": 2.157, "se": null}, {"e": 3.361, "se": 0.174}, {"e": 2.515, "se": 0.522}, {"e": 4.001, "se": 1.484}, {"e": -0.189, "se": 0.016}, {"e": 2.819, "se": 0.237}, {"e": 3.958, "se": 0.259}, {"e": 4.114, "se": 0.016}, {"e": 1.644, "se": 0.303}, {"e": -0.475, "se": 0.947}, {"e": 4.651, "se": 1.48}, {"e": 3.46, "se": 0.295}, {"e": 1.775, "se": 1.862}, {"e": 1.736, "se": 0.085}], "12-04": [{"e": 1.278, "se": 0.008}, {"e": 1.032, "se": 0.032}, {"e": 1.862, "se": 0.048}, {"e": 0.316, "se": 0.189}, {"e": 2.59, "se": 0.035}, {"e": 1.071, "se": 0.134}, {"e": 0.514, "se": 0.025}, {"e": -0.255, "se": 0.281}, {"e": 0.729, "se": 0.237}, {"e": -0.959, "se": 0.814}, {"e": -0.236, "se": 1.406}, {"e": -1.015, "se": 0.477}, {"e": -0.267, "se": 0.091}, {"e": 1.428, "se": 0.155}, {"e": 2.077, "se": 1.122}, {"e": 0.058, "se": 1.321}, {"e": 0.407, "se": 1.344}, {"e": 1.13, "se": 0.901}, {"e": 1.264, "se": 0.02}, {"e": 0.944, "se": 0.208}, {"e": -0.407, "se": 0.194}, {"e": 0.686, "se": 0.269}, {"e": -0.352, "se": 0.436}, {"e": -1.951, "se": 0.603}, {"e": 3.721, "se": 0.133}, {"e": 2.74, "se": 1.42}, {"e": 2.95, "se": 1.033}, {"e": 4.029, "se": 1.195}, {"e": 4.382, "se": 0.19}, {"e": 2.535, "se": 0.289}, {"e": 3.293, "se": 0.713}, {"e": 3.192, "se": 0.129}]}, "blocks": {"11-27": {"us": {"fri_day": {"e": 1.303, "se": 0.17}, "us_regular": {"e": 0.133, "se": 0.289}, "post": {"e": 2.781, "se": 0.249}, "sat": {"e": 3.454, "se": 0.259}, "sun": {"e": 2.926, "se": 0.227}, "mon_early": {"e": 3.429, "se": 0.348}}, "asia": {"fri_day": {"e": 4.324, "se": 0.613}, "us_regular": {"e": 3.755, "se": 0.473}, "post": {"e": 6.922, "se": 0.928}, "sat": {"e": 7.23, "se": 0.659}, "sun": {"e": 5.53, "se": 0.513}, "mon_early": {"e": 6.441, "se": 1.906}}, "crypto": {"fri_day": {"e": 0.982, "se": 0.572}, "us_regular": {"e": 0.81, "se": 0.494}, "post": {"e": 0.725, "se": 0.671}, "sat": {"e": 0.38, "se": 0.382}, "sun": {"e": 0.318, "se": 0.501}, "mon_early": {"e": 0.231, "se": 0.342}}}, "12-04": {"us": {"fri_day": {"e": 0.1, "se": 0.186}, "us_regular": {"e": -0.064, "se": 0.226}, "post": {"e": 0.3, "se": 0.454}, "sat": {"e": 3.549, "se": 0.14}, "sun": {"e": 3.886, "se": 0.214}, "mon_early": {"e": 2.859, "se": 0.27}}, "asia": {"fri_day": {"e": 2.793, "se": 0.453}, "us_regular": {"e": 4.359, "se": 0.408}, "post": {"e": 3.376, "se": 0.393}, "sat": {"e": 3.42, "se": 0.419}, "sun": {"e": 4.105, "se": 0.355}, "mon_early": {"e": 2.95, "se": 0.452}}, "crypto": {"fri_day": {"e": 0.558, "se": 0.253}, "us_regular": {"e": 0.943, "se": 0.316}, "post": {"e": -0.012, "se": 0.731}, "sat": {"e": -0.084, "se": 0.606}, "sun": {"e": 0.251, "se": 0.291}, "mon_early": {"e": -0.008, "se": 0.355}}}}};
+const FEE = 0.84;
+const W1 = ["12-04", "11-27"], COL = { "12-04": "var(--series-1)", "11-27": "var(--series-2)" };
+const NAME = { "12-04": "12-04 周", "11-27": "11-27 周" };
+const DAYS = ["周五", "周六", "周日", "周一"];
+const ns = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+const f2 = v => (v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+
+function chart(svgId, tipId, opt) {
+  const svg = document.getElementById(svgId), tip = document.getElementById(tipId);
+  const Wd = 1000, H = opt.h, m = { l: 44, r: 16, t: 26, b: 40 };
+  svg.setAttribute("viewBox", `0 0 ${Wd} ${H}`);
+  const n = opt.n, x = i => m.l + (i + 0.5) * (Wd - m.l - m.r) / n;
+  const y = v => m.t + (opt.ymax - v) / (opt.ymax - opt.ymin) * (H - m.t - m.b);
+  const xl = i => m.l + i * (Wd - m.l - m.r) / n;
+  for (const b of opt.bands || []) el("rect", { x: xl(b[0]), y: m.t, width: xl(b[1]) - xl(b[0]), height: H - m.t - m.b, fill: b[2] }, svg);
+  for (let v = Math.ceil(opt.ymin); v <= opt.ymax; v++) {
+    el("line", { x1: m.l, x2: Wd - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, svg, v);
+  }
+  el("text", { x: m.l - 8, y: m.t - 10, "text-anchor": "end" }, svg, "bp");
+  el("line", { x1: m.l, x2: Wd - m.r, y1: y(FEE), y2: y(FEE), stroke: "var(--fee)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+  el("text", { x: Wd - m.r, y: y(FEE) - 5, "text-anchor": "end" }, svg, "费 0.84");
+  for (const t of opt.ticks) {
+    el("line", { x1: xl(t[0]), x2: xl(t[0]), y1: H - m.b, y2: H - m.b + 4, stroke: "var(--axis)" }, svg);
+    el("text", { x: xl(t[0]), y: H - m.b + 17, "text-anchor": "middle", class: t[2] ? "lbl" : "" }, svg, t[1]);
+  }
+  for (const v of opt.vlines || []) {
+    el("line", { x1: xl(v[0]), x2: xl(v[0]), y1: m.t - 4, y2: H - m.b, stroke: v[2], "stroke-width": 1.5, "stroke-dasharray": "3 3" }, svg);
+    el("text", { x: xl(v[0]) + (v[3] || 4), y: m.t - 8, "text-anchor": v[3] < 0 ? "end" : "start", class: "lbl" }, svg, v[1]);
+  }
+  for (const a of opt.ann || []) el("text", { x: xl(a[0]), y: H - 6, "text-anchor": "middle" }, svg, a[1]);
+  for (const k of opt.series) {
+    const s = opt.data[k], col = COL[k];
+    if (opt.band) {
+      let seg = [];
+      const flush = () => { if (seg.length > 1) { const up = seg.map(i => `${x(i)},${y(Math.min(opt.ymax, s[i].e + (s[i].se || 0)))}`), dn = seg.slice().reverse().map(i => `${x(i)},${y(Math.max(opt.ymin, s[i].e - (s[i].se || 0)))}`); el("polygon", { points: up.concat(dn).join(" "), fill: col, opacity: 0.13 }, svg); } seg = []; };
+      s.forEach((r, i) => r ? seg.push(i) : flush()); flush();
+    }
+    let d = "", pen = false;
+    s.forEach((r, i) => { if (!r) { pen = false; return; } const v = Math.max(opt.ymin, Math.min(opt.ymax, r.e)); d += (pen ? "L" : "M") + x(i) + "," + y(v); pen = true; });
+    el("path", { d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    if (opt.dots) s.forEach((r, i) => { if (r) el("circle", { cx: x(i), cy: y(Math.max(opt.ymin, Math.min(opt.ymax, r.e))), r: 3.2, fill: col, stroke: "var(--surface-1)", "stroke-width": 1.5 }, svg); });
+  }
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: m.l, y: m.t, width: Wd - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const p = svg.getBoundingClientRect(), sx = (ev.clientX - p.left) * Wd / p.width;
+    const i = Math.max(0, Math.min(n - 1, Math.floor((sx - m.l) / ((Wd - m.l - m.r) / n))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    let h = `<b>${opt.label(i)}</b>`;
+    for (const k of opt.series) { const r = opt.data[k][i]; h += `<br><span class="sw" style="background:${COL[k]}"></span>${NAME[k]}：` + (r ? `${f2(r.e)} bp` + (r.se != null ? ` ± ${r.se.toFixed(2)}` : "") + (r.share != null ? `　<span style="color:var(--text-secondary)">成交额占 ${(r.share * 100).toFixed(1)}%</span>` : "") : "—"); }
+    tip.innerHTML = h; tip.style.display = "block";
+    const cw = svg.parentNode.clientWidth, px = x(i) * p.width / Wd + 16;
+    tip.style.left = (px + tip.offsetWidth > cw ? px - tip.offsetWidth - 32 : px) + "px"; tip.style.top = "14px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+}
+
+// 图 1：小时索引 0 = 周五 00:00（北京），83 = 周一 11:00
+const hl = i => `${DAYS[Math.floor(i / 24)]} ${String(i % 24).padStart(2, "0")}:00–${String(i % 24 + 1).padStart(2, "0")}:00`;
+const ticks1 = []; for (let i = 0; i <= 84; i += 6) ticks1.push([i, i % 24 === 0 ? `${DAYS[i / 24] || ""} 00` : String(i % 24).padStart(2, "0"), i % 24 === 0]);
+chart("s1", "t1", {
+  h: 380, n: 84, ymin: -2, ymax: 6, data: D.hourly, series: ["11-27", "12-04"], band: true, dots: false, label: hl, ticks: ticks1,
+  bands: [[33, 81, "var(--band)"]],
+  vlines: [[30, "11-27 盘后收 06:00", "var(--series-2)", -6], [33, "12-04 盘后收 09:00", "var(--series-1)", 6], [81, "夜盘开 周一 09:00", "var(--text-secondary)", -6]],
+  ann: [[11, "美股盘前 / 夜盘"], [26, "常规交易 → 盘后"], [57, "美国全部收盘"]]
+});
+
+// 图 2：15 分钟索引 0 = 周六 03:00
+const ql = i => { const a = 180 + i * 15, b = a + 15, f = t => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; return `周六 ${f(a)}–${f(b)}`; };
+const ticks2 = []; for (let i = 0; i <= 32; i += 4) ticks2.push([i, `${String(3 + i / 4).padStart(2, "0")}:00`, i === 12 || i === 24]);
+chart("s2", "t2", {
+  h: 300, n: 32, ymin: -2, ymax: 6, data: D.q15, series: ["11-27", "12-04"], band: false, dots: true, label: ql, ticks: ticks2,
+  bands: [[12, 32, "var(--band-2)"], [24, 32, "var(--band)"]],
+  vlines: [[12, "06:00 半天市盘后收", "var(--series-2)", 6], [24, "09:00 正常盘后收", "var(--series-1)", 6]]
+});
+
+// 表
+const BL = [["fri_day", "周五 00–22（盘前 / 夜盘）"], ["us_regular", "周五 22 → 周六 05（常规交易）"], ["post", "周六 05–09（盘后）"], ["sat", "周六 09–24（全部收盘）"], ["sun", "周日全天"], ["mon_early", "周一 00–09"]];
+const CL = [["us", "美股代币"], ["asia", "亚洲股票代币"], ["crypto", "数字币"]];
+const tb = document.getElementById("tb");
+let h = "<tr><th rowspan=2>时段（北京）</th>" + CL.map(c => `<th colspan=2>${c[1]}</th>`).join("") + "</tr><tr>" + CL.map(() => "<th>12-04 周</th><th>11-27 周</th>").join("") + "</tr>";
+for (const [k, nm] of BL) {
+  h += `<tr><td>${nm}</td>`;
+  for (const [c] of CL) for (const w of W1) { const r = D.blocks[w][c][k]; h += `<td class="${c === "us" && r && r.e > 2 ? "hi" : ""}">${r ? f2(r.e) + " ± " + r.se.toFixed(2) : "—"}</td>`; }
+  h += "</tr>";
+}
+tb.innerHTML = h;
+</script>
+</body>
+</html>
